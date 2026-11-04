@@ -1,11 +1,26 @@
-import pytest
 from unittest.mock import MagicMock, patch
-from gui.station_list import StationList  # noqa
+
+import pytest
+
+from gui.station_list import StationList
 
 
-# FIXTURE: fake stations + flags
+@pytest.fixture(autouse=True)
+def mock_customtkinter_base(monkeypatch):
+    """
+    Prevents CustomTkinter / Tkinter from initializing a real Tcl/Tk root window,
+    which creates background threads that hang subprocesses on Windows.
+    """
+    monkeypatch.setattr(
+        "gui.station_list.ctk.CTkScrollableFrame.__init__", 
+        lambda self, *a, **k: None
+    )
+
+
 @pytest.fixture
 def sample_stations():
+    """Fixture providing sample station data."""
+
     return {
         "Rock FM": {"category": "Rock", "country": "US"},
         "Jazz FM": {"category": "Jazz", "country": "UK"},
@@ -14,14 +29,18 @@ def sample_stations():
 
 @pytest.fixture
 def sample_flags():
+    """Fixture providing mock country flags."""
+
     return {
         "US": MagicMock(name="US_flag"),
         "UK": MagicMock(name="UK_flag"),
     }
 
 
-# TEST: build_list creates rows
+
 def test_build_list_creates_rows(sample_stations, sample_flags):
+    """Test building station list rows."""
+
     # Create mocks that return properly configured instances
     mock_frame_instance = MagicMock()
     mock_frame_instance.pack = MagicMock()
@@ -49,8 +68,9 @@ def test_build_list_creates_rows(sample_stations, sample_flags):
         assert "Jazz FM" in widget.rows
 
 
-# TEST: play button callback
 def test_play_button_calls_callback(sample_stations, sample_flags):
+    """Test play button triggers callback."""
+
     # Create mocks that return properly configured instances
     mock_frame_instance = MagicMock()
     mock_frame_instance.pack = MagicMock()
@@ -83,10 +103,14 @@ def test_play_button_calls_callback(sample_stations, sample_flags):
 
 # TEST: filter() hides/shows rows
 def test_filter_logic(sample_stations, sample_flags):
+    """Test filtering returns matching stations."""
+
     # Track created frame instances
     frame_instances = []
 
     def create_frame_instance(*args, **kwargs):
+        """Create and track a mock frame."""
+
         instance = MagicMock()
         instance.pack = MagicMock()
         instance.pack_forget = MagicMock()
@@ -136,12 +160,15 @@ def test_filter_logic(sample_stations, sample_flags):
         row_rock.pack_forget.assert_called_once()
 
 
-# TEST: filter ignores non-string
 def test_filter_non_string(sample_stations, sample_flags):
+    """Filter ignores non-string"""
+
     # Track created frame instances
     frame_instances = []
 
     def create_frame_instance(*args, **kwargs):
+        """Create and track a mock frame."""
+    
         instance = MagicMock()
         instance.pack = MagicMock()
         instance.pack_forget = MagicMock()
@@ -177,6 +204,8 @@ def test_filter_non_string(sample_stations, sample_flags):
 
 
 def test_build_list_clears_existing_rows(sample_stations, sample_flags):
+    """Test building list clears existing rows."""
+
     mock_frame_instance = MagicMock()
     mock_frame_instance.pack = MagicMock()
     mock_frame_instance.pack_forget = MagicMock()
@@ -199,6 +228,8 @@ def test_build_list_clears_existing_rows(sample_stations, sample_flags):
 
 
 def test_flag_label_is_created(sample_stations, sample_flags):
+    """Test country flag label creation."""
+
     mock_frame_instance = MagicMock()
     mock_frame_instance.pack = MagicMock()
 
@@ -225,6 +256,8 @@ def test_filter_returns_early_on_non_string(sample_stations, sample_flags):
         patch("gui.station_list.ctk.CTkLabel", MagicMock()),
         patch("gui.station_list.ctk.CTkButton", MagicMock()),
     ):
+        """Test filter returns early for non-string input."""
+
         widget = StationList(MagicMock(), sample_stations, sample_flags, MagicMock())
 
         # Should not crash and should not modify filtered_stations

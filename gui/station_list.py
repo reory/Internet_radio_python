@@ -3,8 +3,13 @@
 import customtkinter as ctk
 from PIL import Image
 
+
 class StationList(ctk.CTkScrollableFrame):
+    """Scrollable list of available stations."""
+
     def __init__(self, parent, stations, flags, play_callback):
+        """Initialize the station list."""
+
         super().__init__(parent, width=450, height=300)
 
         self.stations = stations
@@ -18,7 +23,10 @@ class StationList(ctk.CTkScrollableFrame):
 
         self.build_list(stations)
 
+
     def on_station_click(self, station_data):
+        """Show the selected station's country flag on the map."""
+
         country_code = station_data.get("country_code", "").lower()
 
         # Get the flag image
@@ -27,12 +35,14 @@ class StationList(ctk.CTkScrollableFrame):
             img = Image.open(path)
             ctk_flag = ctk.CTkImage(light_image=img, dark_image=img, size=(20, 15))
 
-            # Tell the map to show the icons
+            # Display the selected country's flag on the map.
             self.master.world_map.show_flag(country_code, ctk_flag)
-        except Exception as e:
+        except Exception as e: # noqa: BLE001 - UI callback, missing/corrupt flag assets must not crash the app
             print(f"Could not load flag for {country_code}: {e}")
 
+
     def build_list(self, stations):
+        """Build station list entries."""
 
         # Clear exisiting rows
         for row in self.rows.values():
@@ -44,7 +54,10 @@ class StationList(ctk.CTkScrollableFrame):
             row = self._create_row(name, info)
             self.rows[name] = row
 
+
     def _create_row(self, station_name, info):
+        """Build a row for a station entry."""
+
         row = ctk.CTkFrame(self)
         row.pack(fill="x", pady=10, padx=20)
 
@@ -66,9 +79,10 @@ class StationList(ctk.CTkScrollableFrame):
         ).pack(side="right", padx=10)
 
         return row
-    
-        # A filter query method - instant show and hide of rows.
+
+
     def filter(self, query):
+        """A filter query method - instant show and hide of rows."""
         if not isinstance(query, str):
             return
 
@@ -82,6 +96,8 @@ class StationList(ctk.CTkScrollableFrame):
             else:
                 row.pack_forget()
 
-    # Return the list of currently visible stations 
+    
     def get_filtered_stations(self):
+        """Return the list of currently visible stations """
+
         return self.filtered_stations

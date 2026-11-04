@@ -1,23 +1,27 @@
-# Internet radio player
-# 6.1.26 (lazy VLC init, faster startup)
-
 import os
-import vlc
 
+import vlc
 
 # Try to reduce VLC verbosity
 os.environ["VLC_VERBOSE"] = "-1"
 
 
 class RadioPlayer:
+    """Manage radio stream playback and metadata."""
+
     def __init__(self):
         # Lazy init: don't create VLC instance yet
         self.instance: vlc.Instance | None = None 
         self.player: vlc.MediaPlayer | None = None 
         self.media: vlc.Media | None = None 
 
-        # Add these flags to make VLC more "brave" with internet streams
-        self.instance = vlc.Instance('--quiet', '--no-xlib', '--network-caching=3000')
+        # Configure VLC for internet radio playback with reduced logging
+        # and additional network buffering to help prevent stream dropouts.
+        self.instance = vlc.Instance(
+            '--quiet', 
+            '--no-xlib', 
+            '--network-caching=3000'
+        )
 
     def _ensure_instance(self):
         """Create VLC instance and player on first use."""
@@ -50,12 +54,9 @@ class RadioPlayer:
 
             result = self.player.play()
 
-            if result == -1:
-                return False
+            return result != -1
 
-            return True
-
-        except Exception:
+        except Exception: #noqa: BLE001 vlc doesn't expose specific exception types
             return False
 
     def stop(self) -> None:
@@ -65,8 +66,8 @@ class RadioPlayer:
             self.player.stop()
 
     def set_volume(self, volume: int) -> None:
-
         """Set volume (0-100)."""
+
         if self.player:
             volume = max(0, min(100, int(volume)))
             self.player.audio_set_volume(volume)
@@ -81,7 +82,7 @@ class RadioPlayer:
             self.media.parse_with_options(
                 vlc.MediaParseFlag.network, timeout=0
             )
-        except Exception:
+        except Exception:  # noqa: BLE001 - vlc doesn't expose specific exception types
             return None
 
         title = self.media.get_meta(vlc.Meta.Title) or ""

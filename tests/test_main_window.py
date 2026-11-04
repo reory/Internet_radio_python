@@ -1,9 +1,11 @@
 import pytest  # noqa
 from unittest.mock import MagicMock
-from gui.main_window import MainWindow  # noqa
+from gui.main_window import MainWindow
 
 
 def test_on_country_click_no_results(monkeypatch):
+    """Test country selection when no stations are found."""
+
     mw = MainWindow.__new__(MainWindow)  # bypass __init__
     mw.filter_stations = MagicMock()
     mw.station_list = MagicMock()
@@ -17,6 +19,8 @@ def test_on_country_click_no_results(monkeypatch):
 
 
 def test_on_country_click_plays_first(monkeypatch):
+    """Test country click plays the first matching station."""
+
     mw = MainWindow.__new__(MainWindow)
     mw.filter_stations = MagicMock()
     mw.station_list = MagicMock()
@@ -30,6 +34,8 @@ def test_on_country_click_plays_first(monkeypatch):
 
 
 def test_play_station_failure(monkeypatch):
+    """Test station playback failure handling."""
+
     mw = MainWindow.__new__(MainWindow)
     mw.stations = {"Rock FM": {"url": "http://example.com", "country": "US"}}
 
@@ -50,6 +56,8 @@ def test_play_station_failure(monkeypatch):
 
 
 def test_play_station_success(monkeypatch):
+    """Test successful station playback."""
+
     mw = MainWindow.__new__(MainWindow)
     mw.stations = {"Rock FM": {"url": "http://example.com", "country": "US"}}
 
@@ -75,6 +83,8 @@ def test_play_station_success(monkeypatch):
 
 
 def test_stop():
+    """Test stopping station playback."""
+
     mw = MainWindow.__new__(MainWindow)
     mw.player = MagicMock()
     mw.now_playing = MagicMock()
@@ -86,6 +96,8 @@ def test_stop():
 
 
 def test_change_volume():
+    """Test volume changes during playback."""
+
     mw = MainWindow.__new__(MainWindow)
     mw.player = MagicMock()
 
@@ -95,6 +107,8 @@ def test_change_volume():
 
 
 def test_filter_stations_calls_list_filter():
+    """Test station filtering delegates to station list."""
+
     mw = MainWindow.__new__(MainWindow)
     mw.station_list = MagicMock()
 
@@ -104,6 +118,8 @@ def test_filter_stations_calls_list_filter():
 
 
 def test_filter_stations_non_string():
+    """Test filtering with a non-string query."""
+
     mw = MainWindow.__new__(MainWindow)
     mw.station_list = MagicMock()
 

@@ -2,8 +2,13 @@
 
 import customtkinter as ctk
 
+
 class Controls(ctk.CTkFrame):
+    """Playback controls and volume adjustment."""
+
     def __init__(self, parent, stop_icon, stop_callback, volume_callback):
+        """initialise control widget."""
+
         super().__init__(parent)
 
         # Stop button

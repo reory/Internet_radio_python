@@ -5,6 +5,8 @@ from player.radio_player import RadioPlayer
 
 @patch("player.radio_player.vlc")
 def test_play_success(mock_vlc):
+    """Test successful stream playback."""
+
     mock_instance = MagicMock()
     mock_media = MagicMock()
     mock_player = MagicMock()
@@ -24,6 +26,8 @@ def test_play_success(mock_vlc):
 
 @patch("player.radio_player.vlc")
 def test_play_failure(mock_vlc):
+    """Test failed stream playback."""
+
     mock_instance = MagicMock()
     mock_media = MagicMock()
     mock_player = MagicMock()
@@ -39,10 +43,9 @@ def test_play_failure(mock_vlc):
     assert result is False
 
 
-# STOP TEST
-
-
 def test_stop_calls_player_stop():
+    """Test stopping station playback."""
+
     rp = RadioPlayer()
     rp.player = MagicMock()
 
@@ -51,10 +54,9 @@ def test_stop_calls_player_stop():
     rp.player.stop.assert_called_once()
 
 
-# VOLUME TEST
-
-
 def test_set_volume():
+    """Test volume adjustment."""
+
     rp = RadioPlayer()
     rp.player = MagicMock()
 
@@ -63,11 +65,11 @@ def test_set_volume():
     rp.player.audio_set_volume.assert_called_with(55)
 
 
-# METADATA TESTS
-
 
 @patch("player.radio_player.vlc")
 def test_metadata_artist_title(mock_vlc):
+    """Test metadata with artist and title."""
+
     rp = RadioPlayer()
     rp.media = MagicMock()
 
@@ -82,6 +84,8 @@ def test_metadata_artist_title(mock_vlc):
 
 @patch("player.radio_player.vlc")
 def test_metadata_title_only(mock_vlc):
+    """Test metadata with title only."""
+
     rp = RadioPlayer()
     rp.media = MagicMock()
 
@@ -95,6 +99,8 @@ def test_metadata_title_only(mock_vlc):
 
 @patch("player.radio_player.vlc")
 def test_metadata_artist_only(mock_vlc):
+    """Test metadata with artist only."""
+
     rp = RadioPlayer()
     rp.media = MagicMock()
 
@@ -108,6 +114,8 @@ def test_metadata_artist_only(mock_vlc):
 
 @patch("player.radio_player.vlc")
 def test_metadata_none(mock_vlc):
+    """Test metadata with no values."""
+
     rp = RadioPlayer()
     rp.media = MagicMock()
 
@@ -117,6 +125,8 @@ def test_metadata_none(mock_vlc):
 
 
 def test_metadata_no_media():
+    """Test metadata retrieval without media."""
+
     rp = RadioPlayer()
     rp.media = None
 
@@ -125,6 +135,8 @@ def test_metadata_no_media():
 
 @patch("player.radio_player.vlc")
 def test_metadata_parse_failure(mock_vlc):
+    """Test metadata parse failure handling."""
+
     rp = RadioPlayer()
     rp.media = MagicMock()
 

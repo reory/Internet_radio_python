@@ -2,8 +2,13 @@
 
 import customtkinter as ctk
 
+
 class NowPlayingCard(ctk.CTkFrame):
+    """Display the current station and track."""
+
     def __init__(self, parent, flags):
+        """Initialize the now playing card widget."""
+
         super().__init__(parent, corner_radius=10)
 
         self.flags = flags
@@ -37,6 +42,8 @@ class NowPlayingCard(ctk.CTkFrame):
         self.after(1000, self.pulse)
 
     def pulse(self):
+        """Pulse the live status indicator."""
+
         if self.live_indicator.winfo_ismapped():
             color = "#FF3B30" if self.live_pulse_state else "#802020"
             self.live_indicator.configure(text_color=color)
@@ -45,11 +52,15 @@ class NowPlayingCard(ctk.CTkFrame):
         self.after(1000, self.pulse)
 
     def update_station(self, name, country):
+        """Update the current station display."""
+
         self.station_label.configure(text=name)
         self.flag_label.configure(image=self.flags.get(country))
-        # LIVE is NOT shown here anymore
+
 
     def clear(self):
+        """Clear the now playing display."""
+
         self.station_label.configure(text="No station playing")
         self.track_label.configure(text="")
         self.flag_label.configure(image=None)

@@ -1,13 +1,18 @@
 import customtkinter as ctk
 from PIL import Image
 
+
 class WorldMap(ctk.CTkFrame):
+    """Display an interactive world map."""
+
     def __init__(self, parent, image_path="assets/map/world_map.png"):
+        """Initialize the world map widget."""
+
         super().__init__(parent)
         
         self.configure(width=750, height=150)
 
-        # Store original image for resizing
+        # Keep the original image for dynamic resizing.
         self.original_img = Image.open(image_path)
         self.map_image = ctk.CTkImage(
             light_image=self.original_img,
@@ -39,7 +44,7 @@ class WorldMap(ctk.CTkFrame):
             "uk": (0.439, 0.151), 
         }
 
-        # Resize the CTkImage when the label resizes
+        # Keep the map image aligned with widget resizing.
         self.label.bind("<Configure>", self._on_resize)
 
         self.label.bind("<Button-1>", lambda e: print(
@@ -47,11 +52,14 @@ class WorldMap(ctk.CTkFrame):
         ))
 
     def _on_resize(self, event):
+        """Resize the map image to fit the widget."""
         
         # Keep the image in sync with the actual label dimensions
         self.map_image.configure(size=(event.width, event.height))
 
     def show_flag(self, country, flag_image):
+        """Display a country flag on the map."""
+
         country = country.lower()
 
         if country not in self.country_points:

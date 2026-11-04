@@ -1,12 +1,18 @@
-import customtkinter as ctk
 from datetime import datetime
+
+import customtkinter as ctk
 import pytz
 
+
 class WorldClock(ctk.CTkFrame):
+    """Display local time for the selected country."""
+
     def __init__(self, parent):
+        """Initialize the world clock widget."""
+
         super().__init__(parent)
 
-        # A dictionary mapping your country codes to timezone strings
+        # Map country codes to time zones.
         self.tz_map = {
             "aus": "Australia/Sydney",
             "br": "America/Sao_Paulo",
@@ -39,6 +45,7 @@ class WorldClock(ctk.CTkFrame):
         self.location_label.pack()
 
     def update_time(self, country_code):
+        """Update the displayed local time."""
 
         code = country_code.lower()
         if code in self.tz_map:

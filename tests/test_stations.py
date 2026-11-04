@@ -1,6 +1,7 @@
-import json
 import builtins
+import json
 from unittest.mock import mock_open, patch
+
 from player.stations import load_stations
 
 

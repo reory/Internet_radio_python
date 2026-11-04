@@ -1,18 +1,23 @@
 # Main_window brings all the files together.
 
-import customtkinter as ctk
-from gui.now_playing import NowPlayingCard
-from gui.station_list import StationList
-from gui.controls import Controls
-from gui.search_bar import SearchBar
-from player.radio_player import RadioPlayer
-from player.stations import load_stations
-from PIL import Image
-from gui.world_map import WorldMap
-from gui.world_clock import WorldClock
 import os
 
+import customtkinter as ctk
+from PIL import Image
+
+from gui.controls import Controls
+from gui.now_playing import NowPlayingCard
+from gui.search_bar import SearchBar
+from gui.station_list import StationList
+from gui.world_clock import WorldClock
+from gui.world_map import WorldMap
+from player.radio_player import RadioPlayer
+from player.stations import load_stations
+
+
 class MainWindow:
+    """Manage the radio player interface."""
+
     def __init__(self):
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("dark-blue")
@@ -26,7 +31,7 @@ class MainWindow:
 
         # Load flags
         self.flags = {}
-        for name, info in self.stations.items():
+        for info in self.stations.values():
             country = info["country"]
             if country not in self.flags:
                 self.flags[country] = self.load_flag(country)
@@ -69,6 +74,8 @@ class MainWindow:
         self.root.mainloop()
 
     def on_country_click(self, country):
+        """Handle country selection from the map."""
+
         #print("Country clicked", country)
 
         # Filter the list
@@ -88,6 +95,8 @@ class MainWindow:
         self.play_station(station)
 
     def play_station(self, name):
+        """Play a station by name."""
+
         info = self.stations[name]
         url = info["url"]
 
@@ -120,13 +129,17 @@ class MainWindow:
         self.update_metadata()
 
     def stop(self):
+        """Stop a playing station."""
         self.player.stop()
         self.now_playing.clear()
 
     def change_volume(self, value):
+        """Change the volume of a station being played."""
         self.player.set_volume(int(value))
 
     def update_metadata(self):
+        """Refresh the now playing metadata."""
+
         metadata = self.player.get_metadata()
         self.now_playing.track_label.configure(
             text=f"Track: {metadata}" if metadata else ""
@@ -134,6 +147,8 @@ class MainWindow:
         self.root.after(1000, self.update_metadata)
 
     def load_flag(self, country):
+        """Load a country flag icon if available."""
+
         path = os.path.join("assets", "icons", f"{country.lower()}.png")
         if os.path.exists(path):
             img = Image.open(path)
@@ -141,12 +156,16 @@ class MainWindow:
         return None
 
     def load_icon(self, filename, size):
+        """Load and resize a CTk image icon."""
+
         path = os.path.join("assets", "icons", filename)
         img = Image.open(path).resize((size, size))
         return ctk.CTkImage(light_image=img, dark_image=img, size=(size, size))
 
     
     def filter_stations(self, query):
+        """Filter stations using a valid query."""
+
         if not isinstance(query, str):
             return 
         self.station_list.filter(query)

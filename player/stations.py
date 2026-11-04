@@ -2,6 +2,7 @@
 import json
 import os
 
+
 def load_stations():
     """Load station list from stations.json"""
     
