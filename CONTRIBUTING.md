@@ -59,7 +59,7 @@ git checkout -b feature/add-new-station-list
 ### 4. Run the project locally
 
 ```bash
-python main.py
+uv run python main.py
 ```
 
 ### 5. Write clean, typed, documented code

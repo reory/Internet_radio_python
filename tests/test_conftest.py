@@ -3,6 +3,8 @@ from unittest.mock import MagicMock
 
 
 class DummyFrame:
+    """Provide a minimal frame implementation for testing."""
+
     def __init__(self, *args, **kwargs):
         pass
 

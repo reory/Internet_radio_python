@@ -4,6 +4,8 @@ import os
 
 import customtkinter as ctk
 from PIL import Image
+from player.radio_player import RadioPlayer
+from player.stations import load_stations
 
 from gui.controls import Controls
 from gui.now_playing import NowPlayingCard
@@ -11,8 +13,6 @@ from gui.search_bar import SearchBar
 from gui.station_list import StationList
 from gui.world_clock import WorldClock
 from gui.world_map import WorldMap
-from player.radio_player import RadioPlayer
-from player.stations import load_stations
 
 
 class MainWindow:

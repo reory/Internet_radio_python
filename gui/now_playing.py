@@ -7,7 +7,7 @@ class NowPlayingCard(ctk.CTkFrame):
     """Display the current station and track."""
 
     def __init__(self, parent, flags):
-        """Initialize the now playing card widget."""
+        """Initialise the now playing card widget."""
 
         super().__init__(parent, corner_radius=10)
 

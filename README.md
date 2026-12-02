@@ -69,7 +69,7 @@ Internet Radio Player provides a modern Python desktop application that combines
 ```plaintext
 internet_radio/
 ├── app.py                 # Main entry point
-├── requirements.txt       # Python dependencies
+├── pyproject.toml         # Python dependencies
 ├── gui/                   # CustomTkinter UI Components
 │   ├── main_window.py
 │   ├── now_playing.py
@@ -98,10 +98,23 @@ git clone https://github.com/reory/Internet_radio_python.git
 cd Internet_radio_python
 ```
 
-2. **Install dependencies:**
+2. **Install UV:**
 ```bash
-pip install -r requirements.txt
+pip install uv
 ```
+
+3. **Install dependencies:**
+```bash
+uv sync
+```
+
+4. **Activate the virtual environment:**
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
 
 ---
 
@@ -118,14 +131,14 @@ This project requires both the backend and frontend to be running simultaneously
 1. **Run the app:** 
 
 ```bash
-python app.py
+uv run python app.py
 ```
 
 ---
 
 ## 🛠️ Tech Stack
 
-- Python
+- Python 3.12+
 - CustomTkinter
 - python-vlc
 - Pytest
@@ -146,7 +159,7 @@ The project includes a growing Pytest suite covering:
 Run tests with:
 
 ```bash
-pytest
+uv run pytest
 ```
 ---
 
@@ -156,9 +169,9 @@ I am currently working on scaling this project.
 Planned features include:
 
 - [x] Added Interactive Map for station discovery.
+- [x] Radio Browser API integration
+- [x] DuckDB station database
 - [ ] Favourite stations support
-- [ ] Radio Browser API integration
-- [ ] DuckDB station database
 - [ ] Graphic equalizer
 - [ ] Stream recording
 - [ ] Recently played stations

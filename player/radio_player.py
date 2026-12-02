@@ -35,7 +35,7 @@ class RadioPlayer:
                 "--aout=directsound",
                 "--quiet",
                 "--no-plugins-cache",
-            )  # type: ignore
+            )
 
         if self.player is None:
             self.player = self.instance.media_player_new()

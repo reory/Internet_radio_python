@@ -5,7 +5,7 @@ class SearchBar(ctk.CTkFrame):
     """Search input for filtering stations."""
 
     def __init__(self, parent, on_search):
-        """Initialize the search bar."""
+        """Initialise the search bar."""
 
         super().__init__(parent)  # filtering logic left to the parent file.
 

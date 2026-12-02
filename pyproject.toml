@@ -1,0 +1,43 @@
+[project]
+name = "internet-radio"
+version = "0.1.0"
+description = "A modern desktop Internet Radio application built with `Python`, `CustomTkinter`, and `VLC`. "
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "customtkinter==5.2.2",
+    "duckdb>=2.0.1",
+    "mutagen==1.47.0",
+    "pillow==12.2.0",
+    "python-vlc==3.0.21203",
+    "pytz==2026.2",
+    "requests==2.32.5",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.155.2",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+addopts = """
+-ra
+--strict-markers
+--cov=.
+--cov-report=term-missing
+--cov-report=html
+"""
+
+markers = [
+    "slow: marks tests as slow",
+    "integration: integration-level tests",
+    "unit: unit-level tests",
+]

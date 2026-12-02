@@ -1,14 +1,13 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-
 from gui.station_list import StationList
 
 
 @pytest.fixture(autouse=True)
 def mock_customtkinter_base(monkeypatch):
     """
-    Prevents CustomTkinter / Tkinter from initializing a real Tcl/Tk root window,
+    Prevents CustomTkinter / Tkinter from initialising a real Tcl/Tk root window,
     which creates background threads that hang subprocesses on Windows.
     """
     monkeypatch.setattr(
@@ -251,13 +250,13 @@ def test_flag_label_is_created(sample_stations, sample_flags):
 
 
 def test_filter_returns_early_on_non_string(sample_stations, sample_flags):
+    """Test filter returns early for non-string input."""
+
     with (
         patch("gui.station_list.ctk.CTkFrame", MagicMock(return_value=MagicMock())),
         patch("gui.station_list.ctk.CTkLabel", MagicMock()),
         patch("gui.station_list.ctk.CTkButton", MagicMock()),
     ):
-        """Test filter returns early for non-string input."""
-
         widget = StationList(MagicMock(), sample_stations, sample_flags, MagicMock())
 
         # Should not crash and should not modify filtered_stations

@@ -6,7 +6,7 @@ class WorldMap(ctk.CTkFrame):
     """Display an interactive world map."""
 
     def __init__(self, parent, image_path="assets/map/world_map.png"):
-        """Initialize the world map widget."""
+        """Initialise the world map widget."""
 
         super().__init__(parent)
         

@@ -8,7 +8,7 @@ class StationList(ctk.CTkScrollableFrame):
     """Scrollable list of available stations."""
 
     def __init__(self, parent, stations, flags, play_callback):
-        """Initialize the station list."""
+        """Initialise the station list."""
 
         super().__init__(parent, width=450, height=300)
 
@@ -67,7 +67,7 @@ class StationList(ctk.CTkScrollableFrame):
             ctk.CTkLabel(row, image=flag_img, text="").pack(side="left", padx=5)
 
         # Station name + category
-        text = f"{station_name} ({info['category']})"
+        text = station_name
         ctk.CTkLabel(row, text=text).pack(side="left", padx=5)
 
         # Play button

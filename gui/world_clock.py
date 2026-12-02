@@ -8,7 +8,7 @@ class WorldClock(ctk.CTkFrame):
     """Display local time for the selected country."""
 
     def __init__(self, parent):
-        """Initialize the world clock widget."""
+        """Initialise the world clock widget."""
 
         super().__init__(parent)
 

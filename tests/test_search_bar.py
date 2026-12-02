@@ -23,7 +23,7 @@ def mock_search_bar(monkeypatch):
 
 
 def test_search_triggers_callback(mock_search_bar):
-    """Test search triggers callback with normalized query."""
+    """Test search triggers callback with normalised query."""
 
     parent = MagicMock()
     on_search = MagicMock()
