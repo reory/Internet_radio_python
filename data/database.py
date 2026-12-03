@@ -30,3 +30,10 @@ def initialise_database() -> None:
             last_checked TIMESTAMP
             )
         """)
+
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS favourites (
+                station_uuid TEXT PRIMARY KEY,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)

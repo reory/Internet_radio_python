@@ -3,6 +3,8 @@
 import customtkinter as ctk
 from PIL import Image
 
+from data.repository import StationRepository
+
 
 class StationList(ctk.CTkScrollableFrame):
     """Scrollable list of available stations."""
@@ -20,6 +22,13 @@ class StationList(ctk.CTkScrollableFrame):
         
         # Track which stations are currently visible
         self.filtered_stations = list(stations.keys())
+
+        self.repository = StationRepository()
+
+        self.favourite_ids = {
+            station["station_uuid"]
+            for station in self.repository.get_favourites()
+        }
 
         self.build_list(stations)
 
@@ -55,6 +64,29 @@ class StationList(ctk.CTkScrollableFrame):
             self.rows[name] = row
 
 
+    def toggle_favourite(self, button, station_uuid):
+        """Toggle favourite state."""
+
+        if button.cget("text") == "☆":
+
+            self.repository.add_favourite(station_uuid)
+
+            self.favourite_ids.add(
+                station_uuid
+            )
+
+            button.configure(text="★", text_color="gold")
+
+        else: 
+            self.repository.remove_favourite(station_uuid)
+
+            self.favourite_ids.discard(
+                station_uuid
+            )
+
+            button.configure(text="☆", text_color="white")
+
+
     def _create_row(self, station_name, info):
         """Build a row for a station entry."""
 
@@ -70,6 +102,15 @@ class StationList(ctk.CTkScrollableFrame):
         text = station_name
         ctk.CTkLabel(row, text=text).pack(side="left", padx=5)
 
+        # Determine initial favourite state
+        is_favourite = (
+            info["station_uuid"]
+            in self.favourite_ids
+        )
+
+        star_text = "★" if is_favourite else "☆"
+        star_color = "gold" if is_favourite else "white"
+
         # Play button
         ctk.CTkButton(
             row,
@@ -77,6 +118,26 @@ class StationList(ctk.CTkScrollableFrame):
             width=60,
             command=lambda: self.play_callback(station_name)
         ).pack(side="right", padx=10)
+
+        # Favourite button
+        favourite_button = ctk.CTkButton(
+            row,
+            text=star_text,
+            text_color=star_color,
+            width=10,
+        )
+
+        favourite_button.configure(
+            command=lambda: self.toggle_favourite(
+                favourite_button,
+                info["station_uuid"],
+            )
+        )
+
+        favourite_button.pack(
+            side="right",
+            padx=5,
+        )
 
         return row
 

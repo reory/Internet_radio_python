@@ -5,10 +5,11 @@
 ![Repo Size](https://img.shields.io/github/repo-size/reory/Internet_radio_python)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![CustomTkinter](https://img.shields.io/badge/CustomTkinter-1E90FF?style=for-the-badge)
+![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=000000)
 ![VLC](https://img.shields.io/badge/VLC-Media%20Player-FF8800?style=for-the-badge&logo=vlcmediaplayer&logoColor=white)
 
 
-A modern desktop Internet Radio application built with `Python`, `CustomTkinter`, and `VLC`. The application provides live radio streaming, station discovery, real-time metadata updates, interactive world-map navigation, and a modular architecture designed for future expansion.
+A modern desktop Internet Radio application built with `Python`, `DuckDB` `CustomTkinter`, and `VLC`. The application provides live radio streaming, station discovery, real-time metadata updates, interactive world-map navigation, and a modular architecture designed for future expansion.
 
 ---
 
@@ -16,13 +17,13 @@ A modern desktop Internet Radio application built with `Python`, `CustomTkinter`
 
 - [Problem & Solution](#️-the-problem--solution)
 - [Features](#-features)
-- [Main Window Interface](#️-main-window-interface)
+- [Screenshots](#-screenshots)
 - [Feature Gallery](#-feature-gallery)
 - [Project Structure](#-project-structure)
 - [Installation](#-installation)
 - [Usage](#usage)
 - [Tech Stack](#️-tech-stack)
-- [Testing](#-testing)
+- [Testing](#testing)
 - [Roadmap Features](#️-roadmap-features)
 - [Notes](#-notes)
 
@@ -54,13 +55,29 @@ Internet Radio Player provides a modern Python desktop application that combines
 
 ## 📸 Screenshots
 
-### 🖥️ Main Window interface
-![Main Window](assets/screenshots/main_.window.png)
+### Station Browser
+- Browse 140+ live radio stations with search, favourites, and one-click playback.
+![GUI](assets/screenshots/main_.window.png)
 
-### 🎵 Feature Gallery
-| Now Playing Card | Station List | Search Bar | UI Map
-| :--- | :--- | :--- | :--- |
-| ![Now Playing](assets/screenshots/now_playing.png) | ![Station List](assets/screenshots/station_list.png) | ![Search Bar](assets/screenshots/search_bar.png) | ![UI Map Country Station](assets/screenshots/ui_with_map.png)
+### Now Playing
+- Live station playback with real-time track metadata and status updates.
+![](assets/screenshots/now_playing.png)
+
+### Smart Search
+- Instantly filter and discover stations across multiple countries and genres.
+![](assets/screenshots/search_bar.png)
+
+### Station Directory
+- Browse live stations with country flags, categories, and one-click playback.
+![](assets/screenshots/station_list.png)
+
+### World Map & Timezones
+- Track station locations with country flags and local clock support.
+![](assets/screenshots/ui_with_map.png)
+
+### Favourite Station Support
+- Quickly save and manage favourite stations with persistent star indicators.
+![](assets/screenshots/saved%20station%20ui.png)
 
 ---
 
@@ -70,18 +87,29 @@ Internet Radio Player provides a modern Python desktop application that combines
 internet_radio/
 ├── app.py                 # Main entry point
 ├── pyproject.toml         # Python dependencies
+|
+├── data/                  # Shared application data
+|   ├── countries.py       # Flags, maps, timezones
+│   ├── database.py        # DuckDB connection
+|   └── repository.py      # Data access layer
+|
 ├── gui/                   # CustomTkinter UI Components
-│   ├── main_window.py
-│   ├── now_playing.py
-│   ├── station_list.py
-│   ├── controls.py
-│   ├── world_clock.py
-│   ├── world_map.py
+│   ├── main_window.py     # Main application window
+│   ├── now_playing.py     # Now playing card
+│   ├── station_list.py    # Station browser
+│   ├── controls.py        # Playback controls
+│   ├── world_clock.py     # Country local time
+│   ├── world_map.py       # Interactive world map
+|
 ├── player/                # Media Engine & Data
-│   ├── radio_player.py
-│   └── stations.py
-│   └── stations.json
-└── assets/                # Media & Icons
+│   ├── radio_player.py    # VLC radio player
+│   └── stations.py        # Station loader
+|   
+├── services/              # External integrations
+|   ├── radio_browser.py   # Radio Browser client
+│   └── station_sync.py    # API → DuckDB sync
+|           
+├──  assets/                # Media & Icons
 |    └── icons/
 |    └── map/
 |    └── screenshots/
@@ -138,12 +166,15 @@ uv run python app.py
 
 ## 🛠️ Tech Stack
 
-- Python 3.12+
-- CustomTkinter
-- python-vlc
-- Pytest
-- JSON
-- PIL/Pillow
+**Python 3.12+** - Core application language.
+**CustomTkinter** - Modern desktop user interface.
+**python-vlc** - Audio streaming and playback engine.
+**DuckDB** - Local station and favourites database.
+**Radio Browser API** - Live global station directory.
+**Pytest** - Automated testing framework.
+**Pillow** (PIL) - Image and icon processing.
+**Requests** - Radio Browser API communication.
+**Pytz** - World timezone calculations.
 
 ---
 
@@ -171,7 +202,7 @@ Planned features include:
 - [x] Added Interactive Map for station discovery.
 - [x] Radio Browser API integration
 - [x] DuckDB station database
-- [ ] Favourite stations support
+- [x] Favourite stations support
 - [ ] Graphic equalizer
 - [ ] Stream recording
 - [ ] Recently played stations

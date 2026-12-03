@@ -4,15 +4,16 @@ import os
 
 import customtkinter as ctk
 from PIL import Image
-from player.radio_player import RadioPlayer
-from player.stations import load_stations
 
+from data.countries import get_flag_path
 from gui.controls import Controls
 from gui.now_playing import NowPlayingCard
 from gui.search_bar import SearchBar
 from gui.station_list import StationList
 from gui.world_clock import WorldClock
 from gui.world_map import WorldMap
+from player.radio_player import RadioPlayer
+from player.stations import load_stations
 
 
 class MainWindow:
@@ -73,6 +74,7 @@ class MainWindow:
 
         self.root.mainloop()
 
+
     def on_country_click(self, country):
         """Handle country selection from the map."""
 
@@ -93,6 +95,7 @@ class MainWindow:
 
         # Play the StationList
         self.play_station(station)
+
 
     def play_station(self, name):
         """Play a station by name."""
@@ -128,14 +131,17 @@ class MainWindow:
         # Begin metadata polling
         self.update_metadata()
 
+
     def stop(self):
         """Stop a playing station."""
         self.player.stop()
         self.now_playing.clear()
 
+
     def change_volume(self, value):
         """Change the volume of a station being played."""
         self.player.set_volume(int(value))
+
 
     def update_metadata(self):
         """Refresh the now playing metadata."""
@@ -146,14 +152,23 @@ class MainWindow:
         )
         self.root.after(1000, self.update_metadata)
 
-    def load_flag(self, country):
+
+    def load_flag(self, country_code):
         """Load a country flag icon if available."""
 
-        path = os.path.join("assets", "icons", f"{country.lower()}.png")
-        if os.path.exists(path):
-            img = Image.open(path)
-            return ctk.CTkImage(light_image=img, dark_image=img, size=(20, 20))
-        return None
+        path = get_flag_path(country_code)
+
+        if path is None or not path.exists():
+            return None
+
+        img = Image.open(path)
+
+        return ctk.CTkImage(
+            light_image=img,
+            dark_image=img,
+            size=(20, 20),
+        )
+        
 
     def load_icon(self, filename, size):
         """Load and resize a CTk image icon."""

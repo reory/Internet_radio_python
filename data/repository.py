@@ -139,6 +139,7 @@ class StationRepository:
 
         for station in self.get_all():
             stations[station["name"]] = {
+                "station_uuid": station["station_uuid"],
                 "url": station["stream_url"],
                 "category": station["category"] or "Unknown",
                 "country": station["country_code"],
@@ -157,3 +158,93 @@ class StationRepository:
         """)
 
         conn.close()
+
+
+    def add_favourite(self, station_uuid: str) -> None:
+        """Add a station to favourites."""
+
+        conn = get_connection()
+
+        conn.execute("""
+            INSERT OR IGNORE INTO favourites (
+                station_uuid
+            )
+            VALUES (?)
+        """,
+            (station_uuid,),
+        )
+
+        conn.close()
+
+
+    def remove_favourite(self, station_uuid: str) -> None:
+        """Remove a station from favourites."""
+
+        conn = get_connection()
+
+        conn.execute("""
+            DELETE FROM favourites
+            WHERE station_uuid = ?
+        """,
+            (station_uuid,),
+        )
+
+        conn.close()
+
+
+    def is_favourite(self, station_uuid: str) -> bool:
+        """Return True if station is favourited."""
+
+        conn = get_connection()
+
+        result = conn.execute("""
+            SELECT 1
+            FROM favourites
+            WHERE station_uuid = ?
+        """,
+            (station_uuid,),
+        ).fetchone()
+
+        conn.close()
+
+        return result is not None
+
+
+    def get_favourites(self) -> list[dict]:
+        """Return all favourite stations."""
+
+        conn = get_connection()
+
+        rows = conn.execute("""
+            SELECT
+                s.station_uuid,
+                s.name,
+                s.country_code,
+                s.category,
+                s.stream_url,
+                s.homepage,
+                s.favicon,
+                s.votes,
+                s.last_checked
+            FROM favourites f
+            JOIN stations s
+                ON f.station_uuid = s.station_uuid
+            ORDER BY s.name
+        """).fetchall()
+
+        conn.close()
+
+        return [
+            {
+                "station_uuid": row[0],
+                "name": row[1],
+                "country_code": row[2],
+                "category": row[3],
+                "stream_url": row[4],
+                "homepage": row[5],
+                "favicon": row[6],
+                "votes": row[7],
+                "last_checked": row[8],
+            }
+            for row in rows
+        ]

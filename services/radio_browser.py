@@ -13,7 +13,7 @@ class RadioBrowserService:
     def get_stations_by_country(
         self, 
         country_code: str,
-        limit: int = 50,
+        limit: int = 100,
     ) -> list[dict[str, Any]]:
         """Fetch stations for a country."""
 

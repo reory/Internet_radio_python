@@ -1,46 +1,41 @@
-import builtins
-import json
-from unittest.mock import mock_open, patch
+"""Tests for station loading."""
 
+from data.database import initialise_database
+from data.repository import StationRepository
 from player.stations import load_stations
 
 
 def test_load_station_basic():
-    """Mock JSON structure similar to real file"""
+    """Stations can be loaded from DuckDB."""
 
-    mock_json = json.dumps(
+    initialise_database()
+
+    repo = StationRepository()
+
+    repo.delete_all()
+
+    repo.insert_station(
         {
-            "US": {
-                "ROCK FM": {"url": "http://rock.fm/stream", "category": "ROCK"},
-                "JAZZ FM": {"url": "http://jazz.fm/stream"},  # unknown category.
-            },
-            "_comment": {"IgnoreMe": {"url": "http://ignore.me"}},
-            "UK": {
-                "BBC RADIO 1": {"url": "http://bbc.co.uk/stream", "category": "POP"}
-            },
+            "station_uuid": "rock-fm",
+            "name": "ROCK FM",
+            "country_code": "US",
+            "category": "ROCK",
+            "stream_url": "http://rock.fm/stream",
+            "homepage": None,
+            "favicon": None,
+            "votes": 0,
+            "last_checked": None,
         }
     )
 
-    # Patch open() so load_stations reads our fake JSON
-    # instead of the real files.
-    with patch.object(builtins, "open", mock_open(read_data=mock_json)):
-        stations = load_stations()
+    stations = load_stations()
 
-    # Ensure all expected stations are present.
     assert "ROCK FM" in stations
-    assert "JAZZ FM" in stations
-    assert "BBC RADIO 1" in stations
 
-    # Ensure comment block was skipped.
-    assert "IgnoreMe" not in stations
+    assert stations["ROCK FM"]["url"] == (
+        "http://rock.fm/stream"
+    )
 
-    # Validate fields
-    assert stations["ROCK FM"]["url"] == "http://rock.fm/stream"
     assert stations["ROCK FM"]["category"] == "ROCK"
+
     assert stations["ROCK FM"]["country"] == "US"
-
-    # Category defauly
-    assert stations["JAZZ FM"]["category"] == "Unknown"
-
-    # UK station
-    assert stations["BBC RADIO 1"]["country"] == "UK"
