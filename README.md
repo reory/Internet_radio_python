@@ -166,15 +166,17 @@ uv run python app.py
 
 ## 🛠️ Tech Stack
 
-**Python 3.12+** - Core application language.
-**CustomTkinter** - Modern desktop user interface.
-**python-vlc** - Audio streaming and playback engine.
-**DuckDB** - Local station and favourites database.
-**Radio Browser API** - Live global station directory.
-**Pytest** - Automated testing framework.
-**Pillow** (PIL) - Image and icon processing.
-**Requests** - Radio Browser API communication.
-**Pytz** - World timezone calculations.
+| Technology | Purpose |
+|------------|----------|
+| Python 3.12+ | Core application language |
+| CustomTkinter | Modern desktop user interface |
+| python-vlc | Audio streaming and playback |
+| DuckDB | Local station and favourites database |
+| Radio Browser API | Live global station directory |
+| Requests | API communication |
+| Pillow (PIL) | Image and icon processing |
+| Pytz | World timezone calculations |
+| Pytest | Automated testing framework |
 
 ---
 
